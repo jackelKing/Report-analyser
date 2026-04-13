@@ -1,0 +1,43 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv/
+.env
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Outputs
+*_output.json
+*_pipeline_output.json
+verified_prescription.json
+correction_analysis.json
+full_pipeline_report.json
+
+# Uploads (sensitive)
+uploads/
+
+# Logs
+*.log
+logs/
+
+# Temp
+tmp/
+temp/

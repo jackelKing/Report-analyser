@@ -1,0 +1,7 @@
+﻿streamlit
+requests
+pillow
+pytesseract
+opencv-python
+numpy
+rich

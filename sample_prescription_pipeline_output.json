@@ -1,0 +1,290 @@
+{
+  "stage_1": {
+    "stage": "1_extraction_only",
+    "raw_ocr": "City Medical Centre - Prescription\n\nPehort Name Ravi Kumar\n\nAge) Geecor 45 Yours / Male\n\nDate 1? Ape 2075\n\nDrrgrosis Type 2 Diabetes wath Hyperter stor\n\nRx\n\u2018Tab Mettonmn 5501ng \"ot ate nea s i days\n2? Tab Amlocipne dmg Ct at bedtne i days\n30 Tab Atorvastatin 10mg coe days\n4 Tab Aspinn foing cate: me...",
+    "extracted": {
+      "patient_name": "Ravi Kumar",
+      "patient_age": "45 Years / Male",
+      "patient_gender": "Male",
+      "doctor_name": "UNKNOWN",
+      "date": "1? Ape 2075",
+      "diagnosis": "Type 2 Diabetes with Hypertension",
+      "medications": [
+        {
+          "name": "Tab Mettonmn",
+          "dosage": "5501ng",
+          "frequency": "ot ate nea s i days"
+        },
+        {
+          "name": "Tab Amlocipne",
+          "dosage": "UNKNOWN",
+          "frequency": "at bedtne i days"
+        },
+        {
+          "name": "Tab Atorvastatin",
+          "dosage": "10mg",
+          "frequency": "coe days"
+        },
+        {
+          "name": "Tab Aspinn",
+          "dosage": "UNKNOWN",
+          "frequency": "cate: meadtast days"
+        }
+      ],
+      "lab_values": {},
+      "notes": "UNKNOWN"
+    },
+    "validated": {},
+    "issues": [
+      {
+        "level": "error",
+        "field": "doctor_name",
+        "message": "Field missing/illegible (no validation)",
+        "source": "system"
+      }
+    ],
+    "confidence": 85,
+    "llms_used": [
+      "mistral"
+    ],
+    "duration_ms": 121272.5,
+    "escalated": false
+  },
+  "stage_2": {
+    "stage": "2_single_llm_validation",
+    "raw_ocr": "City Medical Centre - Prescription\n\nPehort Name Ravi Kumar\n\nAge) Geecor 45 Yours / Male\n\nDate 1? Ape 2075\n\nDrrgrosis Type 2 Diabetes wath Hyperter stor\n\nRx\n\u2018Tab Mettonmn 5501ng \"ot ate nea s i days\n2? Tab Amlocipne dmg Ct at bedtne i days\n30 Tab Atorvastatin 10mg coe days\n4 Tab Aspinn foing cate: me...",
+    "extracted": {
+      "patient_name": "Ravi Kumar",
+      "patient_age": "45 Years / Male",
+      "patient_gender": "Male",
+      "doctor_name": "UNKNOWN",
+      "date": "1? Ape 2075",
+      "diagnosis": "Type 2 Diabetes with Hypertension",
+      "medications": [
+        {
+          "name": "Tab Mettonmn",
+          "dosage": "5501ng",
+          "frequency": "ot ate nea s i days"
+        },
+        {
+          "name": "Tab Amlocipne",
+          "dosage": "UNKNOWN",
+          "frequency": "at bedtne i days"
+        },
+        {
+          "name": "Tab Atorvastatin",
+          "dosage": "10mg",
+          "frequency": "coe days"
+        },
+        {
+          "name": "Tab Aspinn",
+          "dosage": "UNKNOWN",
+          "frequency": "cate: meadtast days"
+        }
+      ],
+      "lab_values": {},
+      "notes": "UNKNOWN"
+    },
+    "validated": {
+      "patient_name": "Ravi Kumar",
+      "patient_age": "45 Years / Male",
+      "patient_gender": "Male",
+      "doctor_name": "UNKNOWN",
+      "date": "1? Ape 2075",
+      "diagnosis": "Type 2 Diabetes with Hypertension",
+      "medications": [
+        {
+          "name": "Tab Mettonmn",
+          "dosage": "5501ng",
+          "frequency": "ot ate nea s i days"
+        },
+        {
+          "name": "Tab Amlocipne",
+          "dosage": "UNKNOWN",
+          "frequency": "at bedtne i days"
+        },
+        {
+          "name": "Tab Atorvastatin",
+          "dosage": "10mg",
+          "frequency": "coe days"
+        },
+        {
+          "name": "Tab Aspinn",
+          "dosage": "UNKNOWN",
+          "frequency": "cate: meadtast days"
+        }
+      ],
+      "lab_values": {},
+      "notes": "UNKNOWN"
+    },
+    "issues": [
+      {
+        "level": "error",
+        "field": "doctor_name",
+        "message": "Required field missing or illegible",
+        "source": "system"
+      },
+      {
+        "level": "escalation",
+        "field": "medications.dosage",
+        "message": "Ambiguous dosage for Tab Amlocipne: UNKNOWN",
+        "source": "system"
+      },
+      {
+        "level": "escalation",
+        "field": "medications.dosage",
+        "message": "Ambiguous dosage for Tab Aspinn: UNKNOWN",
+        "source": "system"
+      },
+      {
+        "level": "escalation",
+        "field": "doctor_name",
+        "message": "Ambiguous value: UNKNOWN",
+        "source": "system"
+      },
+      {
+        "level": "escalation",
+        "field": "date",
+        "message": "Ambiguous value: 1? Ape 2075",
+        "source": "system"
+      },
+      {
+        "level": "escalation",
+        "field": "notes",
+        "message": "Ambiguous value: UNKNOWN",
+        "source": "system"
+      }
+    ],
+    "confidence": 44.17,
+    "llms_used": [
+      "mistral"
+    ],
+    "duration_ms": 12236.1,
+    "escalated": false
+  },
+  "stage_3": {
+    "stage": "3_multi_llm_validation",
+    "raw_ocr": "City Medical Centre - Prescription\n\nPehort Name Ravi Kumar\n\nAge) Geecor 45 Yours / Male\n\nDate 1? Ape 2075\n\nDrrgrosis Type 2 Diabetes wath Hyperter stor\n\nRx\n\u2018Tab Mettonmn 5501ng \"ot ate nea s i days\n2? Tab Amlocipne dmg Ct at bedtne i days\n30 Tab Atorvastatin 10mg coe days\n4 Tab Aspinn foing cate: me...",
+    "extracted": {
+      "patient_name": "Ravi Kumar",
+      "patient_age": "45 Years / Male",
+      "patient_gender": "Male",
+      "doctor_name": "UNKNOWN",
+      "date": "1? Ape 2075",
+      "diagnosis": "Type 2 Diabetes with Hypertension",
+      "medications": [
+        {
+          "name": "Tab Mettonmn",
+          "dosage": "5501ng",
+          "frequency": "ot ate nea s i days"
+        },
+        {
+          "name": "Tab Amlocipne",
+          "dosage": "UNKNOWN",
+          "frequency": "at bedtne i days"
+        },
+        {
+          "name": "Tab Atorvastatin",
+          "dosage": "10mg",
+          "frequency": "coe days"
+        },
+        {
+          "name": "Tab Aspinn",
+          "dosage": "UNKNOWN",
+          "frequency": "cate: meadtast days"
+        }
+      ],
+      "lab_values": {},
+      "notes": "UNKNOWN"
+    },
+    "validated": {
+      "patient_name": "Ravi Kumar",
+      "patient_age": "45 Years / Male",
+      "patient_gender": "Male",
+      "doctor_name": "UNKNOWN",
+      "date": "1 Apr 2075",
+      "diagnosis": "Type 2 Diabetes with Hypertension",
+      "medications": [
+        {
+          "name": "Tab Mettonmn",
+          "dosage": "5501ng",
+          "frequency": "ot ate nea s i days"
+        },
+        {
+          "name": "Tab Amlocipne",
+          "dosage": "UNKNOWN",
+          "frequency": "at bedtne i days"
+        },
+        {
+          "name": "Tab Atorvastatin",
+          "dosage": "10mg",
+          "frequency": "coe days"
+        },
+        {
+          "name": "Tab Aspinn",
+          "dosage": "UNKNOWN",
+          "frequency": "cate: meadtast days"
+        }
+      ],
+      "lab_values": {},
+      "notes": "UNKNOWN"
+    },
+    "issues": [
+      {
+        "level": "error",
+        "field": "doctor_name",
+        "message": "Required field missing or illegible",
+        "source": "system"
+      },
+      {
+        "level": "escalation",
+        "field": "medications.dosage",
+        "message": "Ambiguous dosage for Tab Amlocipne: UNKNOWN",
+        "source": "system"
+      },
+      {
+        "level": "escalation",
+        "field": "medications.dosage",
+        "message": "Ambiguous dosage for Tab Aspinn: UNKNOWN",
+        "source": "system"
+      },
+      {
+        "level": "warning",
+        "field": "validation",
+        "message": "Medication 'Tab Mettonmn' has an ambiguous dosage",
+        "source": "llm"
+      },
+      {
+        "level": "error",
+        "field": "validation",
+        "message": "Medication 'Tab Amlocipne' and 'Tab Aspinn' have missing or ambiguous dosages",
+        "source": "llm"
+      },
+      {
+        "level": "escalation",
+        "field": "doctor_name",
+        "message": "Ambiguous value: UNKNOWN",
+        "source": "system"
+      },
+      {
+        "level": "escalation",
+        "field": "date",
+        "message": "Ambiguous value: 1? Ape 2075",
+        "source": "system"
+      },
+      {
+        "level": "escalation",
+        "field": "notes",
+        "message": "Ambiguous value: UNKNOWN",
+        "source": "system"
+      }
+    ],
+    "confidence": 46.67,
+    "llms_used": [
+      "mistral",
+      "llama3"
+    ],
+    "duration_ms": 57322.3,
+    "escalated": true
+  }
+}
